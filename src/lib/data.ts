@@ -104,6 +104,31 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    id: 'building-footprint-segmentation',
+    place: 'Kabupaten Bandung, West Java',
+    coords: [-7.03, 107.54],
+    year: '2026',
+    type: 'Computer vision, 3D city modelling',
+    name: 'Building Footprints to LoD1 from Drone Orthophotos',
+    desc:
+      'Turns RGB drone orthophotos (~10 cm GSD) into one polygon per building, including attached houses that share walls, then into right-angled footprints and LoD1 3D blocks.',
+    highlights: [
+      'U-Net (EfficientNet-B1) predicting three channels, body, border and contact, so rows of attached houses can be split instead of merging into one blob.',
+      'Re-digitized the training labels at pixel level; with the same model this raised validation IoU from 0.82 / 0.24 / 0.32 to 0.92 / 0.46 / 0.44 (body / border / contact).',
+      'Post-processing with watershed on the predicted line map, then per-wall right-angle regularization that keeps shared walls as a single line.',
+      'LoD1.2 blocks with TU Delft 3dfier from the footprints and unclassified LiDAR, after roofer failed on float32 coordinate precision.',
+      'Compared against SAM3 fine-tuned with LoRA and a U-Net with an nDSM channel; both were dropped as they brought no measurable gain.',
+    ],
+    results: [
+      { label: 'Validation IoU (body / border / contact)', value: '0.917 / 0.459 / 0.444' },
+      { label: 'LoD1 run, one district', value: '42,295 of 46,428 footprints modelled' },
+      { label: 'LiDAR input', value: '762M points (27 GB LAS), unclassified' },
+    ],
+    tags: ['PyTorch', 'U-Net', 'Shapely', 'GeoPandas', '3dfier', 'CityJSON'],
+    links: [],
+    status: 'Private repository',
+  },
+  {
     id: '360-video-gaussian-splatting',
     place: 'Bandung, West Java',
     coords: [-6.90, 107.61],
@@ -127,9 +152,6 @@ export const featuredProjects: FeaturedProject[] = [
 
 // Work done at PT Inovasi Mandiri Pratama without a public repository
 export const otherWork = [
-  'LoD2 urban building models for Kota Cimahi and three districts of Kabupaten Bandung.',
-  '3D Gaussian Splatting reconstructions for offshore platform inspection (Pertamina Hulu Mahakam).',
-  'Gaussian Splatting and VR models of Sumur Bandung sidewalks with DILANS, so people with disabilities and the elderly can assess accessibility.',
   'TU Delft SUMS semantic mesh segmentation (roof, wall, ground) on large urban meshes, loaded into PostGIS and benchmarked for spatial query performance.',
   'Land-cover classification support with SAM-HQ and nDSM features, including geometry regularization and post-processing.',
 ]
@@ -235,8 +257,9 @@ export const experience = [
     desc: 'Computer vision, 3D vision and AR prototypes for urban digital twin and industrial asset projects, from research to deployment.',
     points: [
       'Placed at Pertamina Hulu Mahakam as User IT: world-scale AR field-inspection POC, field-validated against survey ground truth.',
-      'Gaussian Splatting to 3D Tiles pipeline for CesiumJS and ArcGIS Pro, tested on drone datasets of 5M–25M splats.',
-      'LoD2 building models, semantic mesh segmentation into PostGIS, and sidewalk inspection with YOLO and SegFormer.',
+      'LoD2 urban building models for Kota Cimahi.',
+      'Gaussian Splatting and VR models of Sumur Bandung sidewalks with DILANS, so people with disabilities and the elderly can assess accessibility.',
+      'Building footprint segmentation for LoD1 building models of three districts of Kabupaten Bandung.',
     ],
     active: true,
   },
