@@ -114,7 +114,7 @@ export const featuredProjects: FeaturedProject[] = [
       'Turns RGB drone orthophotos (~10 cm GSD) into one polygon per building, including attached houses that share walls, then into right-angled footprints and LoD1 3D blocks.',
     highlights: [
       'U-Net (EfficientNet-B1) predicting three channels, body, border and contact, so rows of attached houses can be split instead of merging into one blob.',
-      'Re-digitized the training labels at pixel level; with the same model this raised validation IoU from 0.82 / 0.24 / 0.32 to 0.92 / 0.46 / 0.44 (body / border / contact).',
+      'Instead of training on the full OBIA-derived labels, re-digitized seven sample areas at pixel level (six for training, one for validation); with the same model, validation IoU rose from 0.82 / 0.24 / 0.32 to 0.92 / 0.46 / 0.44 (body / border / contact).',
       'Post-processing with watershed on the predicted line map, then per-wall right-angle regularization that keeps shared walls as a single line.',
       'LoD1.2 blocks with TU Delft 3dfier from the footprints and unclassified LiDAR, after roofer failed on float32 coordinate precision.',
       'Compared against SAM3 fine-tuned with LoRA and a U-Net with an nDSM channel; both were dropped as they brought no measurable gain.',
